@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tornado - Natural Disasters Database</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'images/disaster_icon.png' %}">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        body {
+            font-family: "Lato", sans-serif;
+            background: #f4f6f9;
+        }
+        h1, h2, h3 {
+            font-family: "Montserrat", sans-serif;
+        }
+        .hero {
+            background: linear-gradient(135deg, #6c757d, #343a40);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+        }
+        .table-container {
+            margin-top: 40px;
+        }
+        footer {
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}">DisasterDB</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'quakes' %}">Earthquake</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'tsunami' %}">Tsunami</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{% url 'tornado' %}">Tornado</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'volcano' %}">Volcano</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Header -->
+<section class="hero">
+    <h1 class="display-4 fw-bold">Tornado Records</h1>
+    <p class="lead">Natural Disasters Database System</p>
+</section>
+
+<!-- Tornado Table -->
+<div class="container table-container">
+    <h2 class="mb-4">Tornado Data</h2>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Tornado ID</th>
+                    <th>Date</th>
+                    <th>Rotation</th>
+                    <th>Wind Speed</th>
+                    <th>Start Location</th>
+                    <th>End Location</th>
+                    <th>Distance Covered</th>
+                    <th>Fujita Scale</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tornado in all_tornado %}
+                <tr>
+                    <td>{{ tornado.tornado_id }}</td>
+                    <td>{{ tornado.date }}</td>
+                    <td>{{ tornado.rotation }}</td>
+                    <td>{{ tornado.wind_speed }}</td>
+                    <td>{{ tornado.start_location }}</td>
+                    <td>{{ tornado.end_location }}</td>
+                    <td>{{ tornado.distance_covered }}</td>
+                    <td>{{ tornado.fujita_scale_rating }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8" class="text-center">No tornado records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Damage Table -->
+<div class="container table-container">
+    <h2 class="mb-4">Damage Caused by Tornadoes</h2>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover">
+            <thead class="table-danger">
+                <tr>
+                    <th>Tornado ID</th>
+                    <th>Amount</th>
+                    <th>Deaths</th>
+                    <th>Bridges</th>
+                    <th>Houses Destroyed</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for destruction in damage %}
+                <tr>
+                    <td>{{ destruction.tornado_id }}</td>
+                    <td>{{ destruction.amount }}</td>
+                    <td>{{ destruction.deaths }}</td>
+                    <td>{{ destruction.bridges }}</td>
+                    <td>{{ destruction.house_destroyed }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center">No damage records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center p-4">
+    <h5>Natural Disaster Management System</h5>
+    <p class="mb-1">Developed by <strong>Clement Vexegon</strong></p>
+    <p class="small text-secondary">© 2026 All Rights Reserved</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
